@@ -3,7 +3,8 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
 <title>Hưng Long Report</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -13,43 +14,42 @@
 
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
     background: #f3f4f6;
     color: #222;
-    line-height: 1.6;
+    font: 16px/1.6 Arial, sans-serif;
 }
 
 header {
     background: #a61924;
     color: white;
-    padding: 22px 15px;
     text-align: center;
+    padding: 22px 12px;
 }
 
 header h1 {
-    margin: 5px 0;
+    margin: 4px 0;
     font-size: 26px;
 }
 
-header p { margin: 4px 0; }
+header p { margin: 3px 0; }
+
+.container {
+    max-width: 1200px;
+    padding: 16px;
+    margin: auto;
+}
 
 .card {
     background: white;
-    border-radius: 12px;
-    padding: 24px;
-    margin: 20px auto;
-    box-shadow: 0 3px 15px #0000000d;
+    border-radius: 10px;
+    padding: 22px;
+    margin: 16px auto;
+    box-shadow: 0 2px 8px #0001;
 }
 
 .login {
     max-width: 420px;
-    margin: 40px auto;
-}
-
-.container {
-    max-width: 960px;
-    margin: auto;
-    padding: 15px;
+    margin: 35px auto;
 }
 
 label {
@@ -58,100 +58,190 @@ label {
     margin-bottom: 6px;
 }
 
-input, select, textarea {
+input, textarea, select {
     width: 100%;
-    padding: 13px;
-    margin-bottom: 18px;
-    border: 1px solid #d1d5db;
-    border-radius: 7px;
-    font-size: 16px;
-    font-family: inherit;
-    background: white;
+    padding: 12px;
+    border: 1px solid #ced3da;
+    border-radius: 6px;
+    font: inherit;
+    margin-bottom: 16px;
 }
 
 textarea {
-    min-height: 130px;
     resize: vertical;
+    min-height: 125px;
 }
 
 button {
-    padding: 13px 22px;
-    font-size: 16px;
-    border: 0;
-    border-radius: 7px;
-    cursor: pointer;
-    color: white;
+    padding: 11px 17px;
     background: #a61924;
+    color: white;
+    border: 0;
+    border-radius: 6px;
+    font: inherit;
+    cursor: pointer;
 }
 
 button:disabled {
-    opacity: 0.5;
+    opacity: .5;
     cursor: not-allowed;
 }
 
 .full { width: 100%; }
-
-.green { background: #198754; }
-
+.green { background: #187746; }
 .gray { background: #64748b; }
+.blue { background: #2563eb; }
 
-.toolbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-.actions {
+.toolbar, .actions {
     display: flex;
     gap: 10px;
+    align-items: center;
     flex-wrap: wrap;
 }
 
-.status {
-    padding: 10px 14px;
+.toolbar {
+    justify-content: space-between;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.stat {
+    background: white;
+    border-radius: 10px;
+    padding: 16px;
+    border-left: 4px solid #a61924;
+}
+
+.stat strong {
+    font-size: 30px;
+    display: block;
+}
+
+.tablewrap {
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 600px;
+}
+
+th, td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+th { background: #f5f6f8; }
+
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.missing {
+    background: #fee4e2;
+    color: #b42318;
+}
+
+.pending {
+    background: #fff1cc;
+    color: #865600;
+}
+
+.approved {
+    background: #dff6e7;
+    color: #187443;
+}
+
+.revision {
+    background: #dbeafe;
+    color: #174eaa;
+}
+
+.notice {
     background: #fff3cd;
-    border-radius: 7px;
-    margin-bottom: 20px;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 16px;
 }
 
 .message {
-    padding: 10px 0;
     color: #a61924;
     white-space: pre-wrap;
+    margin: 12px 0;
+}
+
+.ok { color: #187746; }
+
+.source {
+    padding: 14px;
+    margin: 12px 0;
+    background: #f8fafc;
+    border-left: 3px solid #a61924;
 }
 
 .section {
-    margin-bottom: 22px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid #e4e7eb;
+    padding: 12px 0;
+}
+
+.source p, .section p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 fieldset {
-    border: 0;
-    margin: 0;
+    border: none;
     padding: 0;
+    margin: 0;
     min-width: 0;
+}
+
+dialog {
+    border: 0;
+    border-radius: 12px;
+    width: min(900px, 95%);
+    max-height: 90vh;
+    padding: 22px;
+    overflow: auto;
+}
+
+dialog::backdrop {
+    background: #0008;
 }
 
 footer {
     text-align: center;
-    font-size: 13px;
-    color: #666;
     padding: 20px;
+    color: #666;
+    font-size: 13px;
 }
 
-[hidden] { display: none !important; }
+[hidden] {
+    display: none !important;
+}
 
-@media(max-width:600px) {
-    .login { margin: 20px 15px; }
+@media(max-width:850px) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+    }
+}
 
-    .card { padding: 18px; }
-
-    .actions button { flex: 1; }
-
+@media(max-width:500px) {
+    .login { margin: 20px 14px; }
+    .card { padding: 16px; }
     header h1 { font-size: 22px; }
+    .actions button { flex: 1; }
 }
 </style>
 </head>
@@ -161,33 +251,30 @@ footer {
 <header>
     <p>ĐẢNG ỦY XÃ HƯNG LONG</p>
     <h1>HƯNG LONG REPORT</h1>
-    <p>Hệ thống báo cáo chi bộ</p>
+    <p>Hệ thống báo cáo định kỳ cơ quan, đơn vị</p>
 </header>
 
 <section class="card login" id="loginScreen">
+
     <h2>Đăng nhập</h2>
 
     <form id="loginForm">
 
         <label for="email">Tài khoản</label>
-
-        <input type="email"
-               id="email"
+        <input id="email"
+               type="email"
                autocomplete="username"
-               required
-               placeholder="Nhập tài khoản">
+               placeholder="Nhập tài khoản"
+               required>
 
         <label for="password">Mật khẩu</label>
-
-        <input type="password"
-               id="password"
+        <input id="password"
+               type="password"
                autocomplete="current-password"
-               required
-               placeholder="Nhập mật khẩu">
+               placeholder="Nhập mật khẩu"
+               required>
 
-        <button class="full"
-                id="loginButton"
-                type="submit">
+        <button id="loginButton" class="full">
             ĐĂNG NHẬP
         </button>
 
@@ -196,9 +283,10 @@ footer {
     <div class="message"
          id="loginMessage"
          role="status"></div>
+
 </section>
 
-<main class="container" id="appScreen" hidden>
+<main class="container" id="app" hidden>
 
     <div class="card toolbar">
 
@@ -213,35 +301,52 @@ footer {
 
     </div>
 
-    <section class="card" id="reportScreen" hidden>
+    <div class="card">
+
+        <label for="period">Kỳ báo cáo</label>
+
+        <select id="period"></select>
+
+        <div class="message"
+             id="mainMessage"></div>
+
+        <div class="actions" id="adminActions" hidden>
+
+            <button class="blue" id="refresh">
+                Cập nhật dữ liệu
+            </button>
+
+            <button class="gray" id="manageTab">
+                Quản lý báo cáo
+            </button>
+
+            <button class="green" id="summaryTab">
+                Tổng hợp báo cáo
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- GIAO DIEN CO QUAN NHAP BAO CAO -->
+
+    <section id="unitScreen" class="card" hidden>
 
         <h2>LẬP BÁO CÁO THÁNG</h2>
 
-        <label for="reportPeriod">
-            Chọn kỳ báo cáo
-        </label>
+        <div id="unitStatus" class="notice"></div>
 
-        <select id="reportPeriod"></select>
+        <fieldset id="unitFields">
 
-        <div class="status" id="reportStatus">
-            Đang tải...
-        </div>
-
-        <fieldset id="reportFields">
-
-            <div id="reportContent"></div>
+            <div id="unitContent"></div>
 
             <div class="actions">
 
-                <button type="button"
-                        class="gray"
-                        id="saveButton">
+                <button class="gray" id="saveDraft">
                     Lưu bản nháp
                 </button>
 
-                <button type="button"
-                        class="green"
-                        id="sendButton">
+                <button class="green" id="submitReport">
                     Gửi báo cáo
                 </button>
 
@@ -249,22 +354,170 @@ footer {
 
         </fieldset>
 
-        <div class="message"
-             id="reportMessage"
-             role="status"></div>
+        <div class="message" id="unitMessage"></div>
 
     </section>
 
-    <section class="card" id="adminScreen" hidden>
-        <h2>Trang quản lý</h2>
-        <p id="adminWelcome"></p>
-        <p>
-            Dashboard tổng hợp đang được
-            xây dựng ở bước tiếp theo.
-        </p>
+    <!-- GIAO DIEN QUAN TRI -->
+
+    <section id="adminScreen" hidden>
+
+        <div class="grid">
+
+            <div class="stat">
+                Tổng số cơ quan
+                <strong id="total">0</strong>
+            </div>
+
+            <div class="stat">
+                Chưa gửi
+                <strong id="missing">0</strong>
+            </div>
+
+            <div class="stat">
+                Chờ duyệt
+                <strong id="pending">0</strong>
+            </div>
+
+            <div class="stat">
+                Cần bổ sung
+                <strong id="revision">0</strong>
+            </div>
+
+            <div class="stat">
+                Đã duyệt
+                <strong id="approved">0</strong>
+            </div>
+
+        </div>
+
+        <div class="card" id="manage">
+
+            <h2>DANH SÁCH CƠ QUAN, ĐƠN VỊ</h2>
+
+            <input id="search"
+                   placeholder="Tìm cơ quan, đơn vị...">
+
+            <select id="filter">
+
+                <option value="all">
+                    Tất cả trạng thái
+                </option>
+
+                <option value="missing">
+                    Chưa gửi
+                </option>
+
+                <option value="da_gui">
+                    Chờ duyệt
+                </option>
+
+                <option value="can_bo_sung">
+                    Cần bổ sung
+                </option>
+
+                <option value="da_duyet">
+                    Đã duyệt
+                </option>
+
+            </select>
+
+            <div class="tablewrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Cơ quan, đơn vị</th>
+                            <th>Ngày gửi</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="reportTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <!-- TONG HOP BAO CAO -->
+
+        <div class="card" id="summary" hidden>
+
+            <h2>TỔNG HỢP BÁO CÁO</h2>
+
+            <div id="summaryNotice" class="notice"></div>
+
+            <div class="actions">
+
+                <button class="blue" id="copy">
+                    Sao chép nội dung
+                </button>
+
+                <button class="green" id="download">
+                    Tải báo cáo TXT
+                </button>
+
+            </div>
+
+            <div class="message"
+                 id="summaryMessage"></div>
+
+            <div id="summaryContent"></div>
+
+        </div>
+
     </section>
 
 </main>
+
+<!-- CUA SO XEM BAO CAO -->
+
+<dialog id="reportDialog">
+
+    <div class="toolbar">
+
+        <h2 id="detailTitle"></h2>
+
+        <button class="gray" id="closeDialog">
+            Đóng
+        </button>
+
+    </div>
+
+    <p id="detailStatus"></p>
+
+    <div id="detailContent"></div>
+
+    <section id="review" hidden>
+
+        <h3>Ý kiến kiểm duyệt</h3>
+
+        <textarea id="reviewNote"
+                  placeholder="Nhập ý kiến hoặc yêu cầu bổ sung...">
+        </textarea>
+
+        <div class="actions">
+
+            <button class="green" id="approve">
+                Duyệt báo cáo
+            </button>
+
+            <button id="revise">
+                Yêu cầu bổ sung
+            </button>
+
+        </div>
+
+    </section>
+
+    <div class="message" id="reviewMessage"></div>
+
+</dialog>
 
 <footer>
     Văn phòng Đảng ủy xã Hưng Long
@@ -273,15 +526,9 @@ footer {
 
 <script>
 
-const SUPABASE_URL =
-    "https://ymqjvwjiteoujrvesxxo.supabase.co";
-
-const SUPABASE_KEY =
-    "sb_publishable_zLx-fgMxg2OsRGEdGk4CmA_CFbG-QMQ";
-
 const db = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY,
+    "https://ymqjvwjiteoujrvesxxo.supabase.co",
+    "sb_publishable_zLx-fgMxg2OsRGEdGk4CmA_CFbG-QMQ",
     {
         auth: {
             persistSession: false
@@ -289,421 +536,961 @@ const db = window.supabase.createClient(
     }
 );
 
-const el = id => document.getElementById(id);
+const $ = id => document.getElementById(id);
 
 let profile = null;
 let periods = [];
-let activePeriod = null;
+let period = null;
+let fields = [];
+let units = [];
+let reports = [];
+let selected = null;
 let dirty = false;
 let busy = false;
+let summaryText = "";
 
-const roleNames = {
-    chi_bo: "Chi bộ",
+const states = {
+    missing: ["Chưa gửi", "missing"],
+    ban_nhap: ["Bản nháp", "missing"],
+    da_gui: ["Chờ duyệt", "pending"],
+    can_bo_sung: ["Cần bổ sung", "revision"],
+    da_duyet: ["Đã duyệt", "approved"]
+};
+
+const roleLabels = {
+    chi_bo: "Cơ quan, đơn vị",
     van_phong: "Văn phòng Đảng ủy",
     lanh_dao: "Lãnh đạo Đảng ủy"
 };
 
-const statusNames = {
-    ban_nhap: "Bản nháp",
-    da_gui: "Đã gửi - Chờ duyệt",
-    can_bo_sung: "Yêu cầu bổ sung",
-    da_duyet: "Đã duyệt"
-};
+function message(id, text, ok = false) {
+
+    $(id).textContent = text;
+
+    $(id).classList.toggle("ok", ok);
+}
+
+function element(tag, text, klass) {
+
+    const e = document.createElement(tag);
+
+    if (text !== undefined) {
+        e.textContent = text;
+    }
+
+    if (klass) e.className = klass;
+
+    return e;
+}
+
+function setBusy(value) {
+
+    busy = value;
+
+    $("period").disabled = value;
+    $("refresh").disabled = value;
+    $("summaryTab").disabled = value;
+    $("manageTab").disabled = value;
+    $("logoutButton").disabled = value;
+}
+
+function reset() {
+
+    profile = null;
+    periods = [];
+    period = null;
+    fields = [];
+    units = [];
+    reports = [];
+    selected = null;
+    dirty = false;
+    summaryText = "";
+
+    setBusy(false);
+
+    for (const id of [
+        "unitContent",
+        "reportTable",
+        "detailContent",
+        "summaryContent",
+        "period"
+    ]) {
+        $(id).replaceChildren();
+    }
+
+    $("reviewNote").value = "";
+    $("summaryNotice").textContent = "";
+
+    for (const id of [
+        "unitMessage",
+        "mainMessage",
+        "summaryMessage",
+        "reviewMessage",
+        "loginMessage"
+    ]) {
+        message(id, "");
+    }
+
+    $("app").hidden = true;
+    $("loginScreen").hidden = false;
+    $("unitScreen").hidden = true;
+    $("adminScreen").hidden = true;
+    $("adminActions").hidden = true;
+    $("summary").hidden = true;
+    $("manage").hidden = false;
+}
 
 // DANG NHAP
 
-el("loginForm").addEventListener(
-    "submit",
-    async event => {
+$("loginForm").onsubmit = async event => {
 
-        event.preventDefault();
+    event.preventDefault();
 
-        el("loginButton").disabled = true;
-        el("loginMessage").textContent =
-            "Đang đăng nhập...";
+    $("loginButton").disabled = true;
 
-        try {
-
-            const { data, error } =
-                await db.auth.signInWithPassword({
-                    email: el("email").value.trim(),
-                    password: el("password").value
-                });
-
-            if (error) throw error;
-
-            const result = await db
-                .from("tai_khoan")
-                .select("ho_ten, vai_tro, chi_bo_id")
-                .eq("id", data.user.id)
-                .maybeSingle();
-
-            if (result.error || !result.data) {
-
-                await db.auth.signOut();
-
-                throw new Error(
-                    "Tài khoản chưa được phân quyền"
-                );
-            }
-
-            profile = result.data;
-
-            el("userName").textContent =
-                profile.ho_ten;
-
-            el("userRole").textContent =
-                roleNames[profile.vai_tro];
-
-            el("password").value = "";
-
-            el("loginScreen").hidden = true;
-            el("appScreen").hidden = false;
-
-            if (profile.vai_tro === "chi_bo") {
-
-                el("reportScreen").hidden = false;
-                el("adminScreen").hidden = true;
-
-                await loadPeriods();
-
-            } else {
-
-                el("reportScreen").hidden = true;
-                el("adminScreen").hidden = false;
-
-                el("adminWelcome").textContent =
-                    "Xin chào " + profile.ho_ten;
-            }
-
-        } catch (error) {
-
-            await db.auth.signOut().catch(() => {});
-
-            profile = null;
-            el("appScreen").hidden = true;
-            el("loginScreen").hidden = false;
-            el("loginMessage").textContent =
-                "Lỗi: " + error.message;
-
-        } finally {
-
-            el("loginButton").disabled = false;
-        }
-    }
-);
-
-// TAI DANH SACH KY BAO CAO
-
-async function loadPeriods() {
-
-    const { data, error } = await db
-        .from("ky_bao_cao")
-        .select("*")
-        .order("nam", { ascending: false })
-        .order("thang", { ascending: false });
-
-    if (error) throw error;
-
-    periods = data;
-
-    const select = el("reportPeriod");
-
-    select.replaceChildren();
-
-    for (const period of periods) {
-
-        const option =
-            document.createElement("option");
-
-        option.value = period.id;
-
-        option.textContent =
-            "Tháng " + period.thang
-            + "/" + period.nam;
-
-        select.appendChild(option);
-    }
-
-    if (!periods.length) {
-
-        el("reportStatus").textContent =
-            "Chưa có kỳ báo cáo";
-
-        el("reportFields").disabled = true;
-
-        return;
-    }
-
-    await loadReport(periods[0].id);
-}
-
-// TAI BIEU MAU VA BAO CAO
-
-async function loadReport(periodId) {
-
-    if (busy) return;
-
-    busy = true;
-
-    el("reportPeriod").disabled = true;
-    el("reportFields").disabled = true;
-
-    el("reportMessage").textContent = "";
-    el("reportContent").replaceChildren();
+    message("loginMessage", "Đang đăng nhập...");
 
     try {
 
-        activePeriod = periods.find(
-            item => String(item.id) === String(periodId)
-        );
+        const { data, error } =
+            await db.auth.signInWithPassword({
+                email: $("email").value.trim(),
+                password: $("password").value
+            });
 
-        if (!activePeriod) {
-            throw new Error("Không tìm thấy kỳ báo cáo");
-        }
+        if (error) throw error;
 
-        const template = await db
-            .from("bieu_mau")
-            .select("cau_truc")
-            .eq("id", activePeriod.bieu_mau_id)
-            .single();
-
-        if (template.error) throw template.error;
-
-        const existing = await db
-            .from("bao_cao")
-            .select("*")
-            .eq("ky_bao_cao_id", activePeriod.id)
-            .eq("chi_bo_id", profile.chi_bo_id)
+        const result = await db
+            .from("tai_khoan")
+            .select("ho_ten, vai_tro, chi_bo_id")
+            .eq("id", data.user.id)
             .maybeSingle();
 
-        if (existing.error) throw existing.error;
+        if (result.error) throw result.error;
 
-        const report = existing.data;
+        if (!result.data ||
+            !roleLabels[result.data.vai_tro]) {
 
-        const content = report
-            ? report.noi_dung : {};
-
-        const status = report
-            ? report.trang_thai : "ban_nhap";
-
-        const locked =
-            activePeriod.trang_thai !== "mo"
-            || status === "da_gui"
-            || status === "da_duyet";
-
-        el("reportStatus").textContent =
-            "Trạng thái: "
-            + (report ? statusNames[status] : "Chưa lập")
-            + (activePeriod.trang_thai !== "mo"
-                ? " — Kỳ đã đóng" : "");
-
-        if (report && report.y_kien_van_phong) {
-
-            el("reportMessage").textContent =
-                "Ý kiến Văn phòng: "
-                + report.y_kien_van_phong;
+            throw new Error(
+                "Tài khoản chưa được phân quyền hoặc đã tạm ngưng."
+            );
         }
 
-        const container = el("reportContent");
+        profile = result.data;
 
-        container.replaceChildren();
+        $("userName").textContent = profile.ho_ten;
 
-        for (const field of template.data.cau_truc) {
+        $("userRole").textContent =
+            roleLabels[profile.vai_tro];
 
-            const section =
-                document.createElement("div");
+        $("password").value = "";
 
-            section.className = "section";
+        $("loginScreen").hidden = true;
+        $("app").hidden = false;
 
-            const label =
-                document.createElement("label");
+        const isUnit = profile.vai_tro === "chi_bo";
 
-            label.htmlFor = "field_" + field.id;
-            label.textContent = field.tieu_de;
+        $("unitScreen").hidden = !isUnit;
+        $("adminScreen").hidden = isUnit;
+        $("adminActions").hidden = isUnit;
 
-            const textarea =
-                document.createElement("textarea");
+        const p = await db
+            .from("ky_bao_cao")
+            .select("*")
+            .order("nam", { ascending: false })
+            .order("thang", { ascending: false });
 
-            textarea.id = "field_" + field.id;
-            textarea.dataset.fieldId = field.id;
+        if (p.error) throw p.error;
 
-            textarea.placeholder =
-                "Nhập nội dung báo cáo...";
+        periods = p.data;
 
-            textarea.value =
-                content[field.id] || "";
+        $("period").replaceChildren();
 
-            textarea.addEventListener(
-                "input",
-                () => { dirty = true; }
+        for (const item of periods) {
+
+            const option = element(
+                "option",
+                "Tháng " + item.thang + "/" + item.nam
             );
 
-            section.append(label, textarea);
+            option.value = item.id;
 
-            container.appendChild(section);
+            $("period").appendChild(option);
         }
 
-        el("reportFields").disabled = locked;
+        if (periods.length) {
 
-        dirty = false;
+            await load(periods[0].id);
+
+        } else {
+
+            message("mainMessage", "Chưa có kỳ báo cáo.");
+
+            $("unitFields").disabled = true;
+        }
 
     } catch (error) {
 
-        el("reportMessage").textContent =
-            "Không thể tải báo cáo: "
-            + error.message;
+        await db.auth.signOut().catch(() => {});
+
+        reset();
+
+        message(
+            "loginMessage",
+            "Không thể đăng nhập: " + error.message
+        );
 
     } finally {
 
-        busy = false;
+        $("loginButton").disabled = false;
+    }
+};
 
-        el("reportPeriod").disabled = false;
+// TAI DU LIEU
+
+async function load(id) {
+
+    if (busy) return;
+
+    setBusy(true);
+
+    $("unitFields").disabled = true;
+
+    message("mainMessage", "Đang tải dữ liệu...");
+
+    try {
+
+        period = periods.find(
+            p => String(p.id) === String(id)
+        );
+
+        if (!period) {
+            throw new Error("Không có kỳ báo cáo.");
+        }
+
+        const t = await db
+            .from("bieu_mau")
+            .select("cau_truc")
+            .eq("id", period.bieu_mau_id)
+            .single();
+
+        if (t.error) throw t.error;
+
+        fields = t.data.cau_truc;
+
+        if (profile.vai_tro === "chi_bo") {
+
+            const r = await db
+                .from("bao_cao")
+                .select("*")
+                .eq("chi_bo_id", profile.chi_bo_id)
+                .eq("ky_bao_cao_id", period.id)
+                .maybeSingle();
+
+            if (r.error) throw r.error;
+
+            renderUnit(r.data);
+
+        } else {
+
+            const [u, r] = await Promise.all([
+
+                db.from("chi_bo")
+                    .select("*")
+                    .eq("trang_thai", true)
+                    .order("id"),
+
+                db.from("bao_cao")
+                    .select("*")
+                    .eq("ky_bao_cao_id", period.id)
+
+            ]);
+
+            if (u.error) throw u.error;
+            if (r.error) throw r.error;
+
+            units = u.data;
+
+            const active = new Set(
+                units.map(x => x.id)
+            );
+
+            reports = r.data.filter(
+                x => active.has(x.chi_bo_id)
+            );
+
+            renderAdmin();
+            renderSummary();
+        }
+
+        message("mainMessage", "");
+
+    } catch (error) {
+
+        message(
+            "mainMessage",
+            "Lỗi: " + error.message
+        );
+
+        if (profile.vai_tro !== "chi_bo") {
+
+            units = [];
+            reports = [];
+            fields = [];
+
+            renderAdmin();
+            renderSummary();
+
+        } else {
+
+            $("unitContent").replaceChildren();
+
+            $("unitStatus").textContent =
+                "Không tải được báo cáo";
+        }
+
+    } finally {
+
+        setBusy(false);
     }
 }
 
-el("reportPeriod").addEventListener(
-    "change",
-    async event => {
+// GIAO DIEN NHAP BAO CAO
 
-        if (dirty && !confirm(
-            "Nội dung chưa lưu. Bạn muốn đổi kỳ báo cáo?"
-        )) {
+function renderUnit(report) {
 
-            event.target.value = activePeriod.id;
-            return;
-        }
+    const status = report
+        ? report.trang_thai
+        : "ban_nhap";
 
-        await loadReport(event.target.value);
+    $("unitStatus").textContent =
+        "Trạng thái: "
+        + (report ? states[status][0] : "Chưa lập")
+        + (period.trang_thai !== "mo"
+            ? " — Kỳ đã đóng" : "");
+
+    message(
+        "unitMessage",
+        report && report.y_kien_van_phong
+            ? "Ý kiến Văn phòng: "
+                + report.y_kien_van_phong
+            : ""
+    );
+
+    $("unitContent").replaceChildren();
+
+    for (const field of fields) {
+
+        const box = element(
+            "section",
+            undefined,
+            "section"
+        );
+
+        const label =
+            element("label", field.tieu_de);
+
+        label.htmlFor = "f_" + field.id;
+
+        const input = element("textarea");
+
+        input.id = "f_" + field.id;
+
+        input.dataset.fieldId = field.id;
+
+        input.placeholder =
+            "Nhập nội dung báo cáo...";
+
+        input.value =
+            report?.noi_dung?.[field.id] || "";
+
+        input.oninput = () => {
+            dirty = true;
+        };
+
+        box.append(label, input);
+
+        $("unitContent").appendChild(box);
     }
-);
+
+    $("unitFields").disabled =
+        period.trang_thai !== "mo"
+        || ["da_gui", "da_duyet"].includes(status);
+
+    dirty = false;
+}
 
 // LUU VA GUI BAO CAO
 
-async function saveReport(submit) {
+async function save(submit) {
 
-    if (busy || !activePeriod) return;
+    if (busy || !profile || !period) return;
 
     if (submit && !confirm(
-        "Sau khi gửi, bạn không thể tự sửa báo cáo. Tiếp tục?"
+        "Sau khi gửi, không thể tự chỉnh sửa. Tiếp tục?"
     )) return;
 
     const content = {};
 
     document.querySelectorAll(
-        "#reportContent textarea"
+        "#unitContent textarea"
     ).forEach(field => {
 
         content[field.dataset.fieldId] =
             field.value;
     });
 
-    busy = true;
+    setBusy(true);
 
-    el("reportFields").disabled = true;
-    el("reportPeriod").disabled = true;
+    $("unitFields").disabled = true;
 
-    el("reportMessage").textContent =
-        "Đang xử lý...";
+    message("unitMessage", "Đang xử lý...");
 
-    let saved = false;
+    let success = false;
 
     try {
 
-        const { error } = await db.rpc(
+        const result = await db.rpc(
             "luu_bao_cao",
             {
-                p_ky_id: activePeriod.id,
+                p_ky_id: period.id,
                 p_noi_dung: content,
                 p_gui: submit
             }
         );
 
-        if (error) throw error;
+        if (result.error) throw result.error;
 
         dirty = false;
-        saved = true;
+        success = true;
 
     } catch (error) {
 
-        el("reportMessage").textContent =
-            "Lỗi: " + error.message;
+        message(
+            "unitMessage",
+            "Lỗi: " + error.message
+        );
 
-        el("reportFields").disabled = false;
+        $("unitFields").disabled = false;
 
     } finally {
 
-        busy = false;
-        el("reportPeriod").disabled = false;
+        setBusy(false);
     }
 
-    if (saved) {
+    if (success) {
 
-        await loadReport(activePeriod.id);
+        await load(period.id);
 
-        const message = el("reportMessage");
-
-        message.textContent =
+        message(
+            "unitMessage",
             (submit
                 ? "Đã gửi báo cáo thành công!"
                 : "Đã lưu bản nháp thành công!")
-            + (message.textContent
-                ? "\n" + message.textContent : "");
+            + "\n" + $("unitMessage").textContent,
+            true
+        );
     }
 }
 
-el("saveButton").addEventListener(
-    "click",
-    () => saveReport(false)
+$("saveDraft").onclick = () => save(false);
+
+$("submitReport").onclick = () => save(true);
+
+$("period").onchange = async event => {
+
+    if (dirty && !confirm(
+        "Nội dung chưa lưu. Đổi kỳ báo cáo?"
+    )) {
+
+        event.target.value = period.id;
+
+        return;
+    }
+
+    await load(event.target.value);
+};
+
+// DASHBOARD VAN PHONG
+
+function renderAdmin() {
+
+    const map = new Map(
+        reports.map(r => [r.chi_bo_id, r])
+    );
+
+    const counts = {
+        missing: 0,
+        da_gui: 0,
+        can_bo_sung: 0,
+        da_duyet: 0
+    };
+
+    for (const unit of units) {
+
+        const status =
+            map.get(unit.id)?.trang_thai
+            || "missing";
+
+        counts[status] =
+            (counts[status] || 0) + 1;
+    }
+
+    $("total").textContent = units.length;
+    $("missing").textContent = counts.missing;
+    $("pending").textContent = counts.da_gui;
+    $("revision").textContent = counts.can_bo_sung;
+    $("approved").textContent = counts.da_duyet;
+
+    const filter = $("filter").value;
+
+    const search = $("search").value
+        .trim().toLowerCase();
+
+    $("reportTable").replaceChildren();
+
+    units.forEach((unit, index) => {
+
+        const report = map.get(unit.id);
+
+        const status =
+            report?.trang_thai || "missing";
+
+        if (filter !== "all"
+            && filter !== status) return;
+
+        if (!(unit.ma_chi_bo + " " + unit.ten_chi_bo)
+            .toLowerCase()
+            .includes(search)) return;
+
+        const row = element("tr");
+
+        for (const value of [
+
+            index + 1,
+
+            unit.ten_chi_bo,
+
+            report?.ngay_gui
+                ? new Date(report.ngay_gui)
+                    .toLocaleString("vi-VN")
+                : "—"
+
+        ]) {
+
+            row.append(element("td", value));
+        }
+
+        const statusCell = element("td");
+
+        statusCell.append(
+
+            element(
+                "span",
+                states[status][0],
+                "badge " + states[status][1]
+            )
+        );
+
+        row.append(statusCell);
+
+        const action = element("td");
+
+        if (report) {
+
+            const button = element(
+                "button",
+                "Xem báo cáo",
+                "blue"
+            );
+
+            button.onclick =
+                () => showReport(unit, report);
+
+            action.append(button);
+
+        } else {
+
+            action.textContent = "—";
+        }
+
+        row.append(action);
+
+        $("reportTable").append(row);
+    });
+}
+
+// XEM BAO CAO
+
+function showReport(unit, report) {
+
+    selected = report;
+
+    $("detailTitle").textContent =
+        unit.ten_chi_bo;
+
+    $("detailStatus").textContent =
+        states[report.trang_thai][0];
+
+    $("detailContent").replaceChildren();
+
+    for (const field of fields) {
+
+        const box = element(
+            "section",
+            undefined,
+            "section"
+        );
+
+        box.append(
+
+            element("strong", field.tieu_de),
+
+            element(
+                "p",
+                report.noi_dung?.[field.id] || "—"
+            )
+        );
+
+        $("detailContent").append(box);
+    }
+
+    $("review").hidden = !(
+
+        profile.vai_tro === "van_phong"
+
+        && report.trang_thai === "da_gui"
+    );
+
+    $("reviewNote").value =
+        report.y_kien_van_phong || "";
+
+    message(
+        "reviewMessage",
+        report.y_kien_van_phong || ""
+    );
+
+    $("reportDialog").showModal();
+}
+
+// DUYET BAO CAO
+
+async function review(action) {
+
+    if (busy || !selected) return;
+
+    const note = $("reviewNote").value.trim();
+
+    if (action === "bo_sung" && !note) {
+
+        message(
+            "reviewMessage",
+            "Nhập nội dung cần bổ sung."
+        );
+
+        return;
+    }
+
+    if (!confirm("Xác nhận cập nhật báo cáo?")) {
+        return;
+    }
+
+    setBusy(true);
+
+    for (const id of [
+        "approve",
+        "revise",
+        "closeDialog"
+    ]) {
+        $(id).disabled = true;
+    }
+
+    try {
+
+        const result = await db.rpc(
+            "duyet_bao_cao",
+            {
+                p_bao_cao_id: selected.id,
+                p_hanh_dong: action,
+                p_y_kien: note
+            }
+        );
+
+        if (result.error) throw result.error;
+
+        $("reportDialog").close();
+
+        setBusy(false);
+
+        await load(period.id);
+
+    } catch (error) {
+
+        message(
+            "reviewMessage",
+            "Lỗi: " + error.message
+        );
+
+    } finally {
+
+        setBusy(false);
+
+        for (const id of [
+            "approve",
+            "revise",
+            "closeDialog"
+        ]) {
+            $(id).disabled = false;
+        }
+    }
+}
+
+$("approve").onclick = () => review("duyet");
+
+$("revise").onclick = () => review("bo_sung");
+
+$("closeDialog").onclick =
+    () => $("reportDialog").close();
+
+$("reportDialog").addEventListener(
+    "cancel",
+    event => {
+        if (busy) event.preventDefault();
+    }
 );
 
-el("sendButton").addEventListener(
-    "click",
-    () => saveReport(true)
-);
+// TONG HOP BAO CAO
+
+function renderSummary() {
+
+    summaryText = "";
+
+    $("summaryContent").replaceChildren();
+
+    message("summaryMessage", "");
+
+    const list = units.map(unit => ({
+
+        unit,
+
+        report: reports.find(
+            r => r.chi_bo_id === unit.id
+            && r.trang_thai === "da_duyet"
+        )
+
+    })).filter(item => item.report);
+
+    $("summaryNotice").textContent =
+
+        "Đã tổng hợp " + list.length
+
+        + "/" + units.length
+
+        + " cơ quan, đơn vị đã duyệt. "
+
+        + (list.length < units.length
+
+            ? "Dữ liệu chưa đầy đủ."
+
+            : "Đã đủ báo cáo được duyệt.");
+
+    $("copy").disabled = list.length === 0;
+
+    $("download").disabled = list.length === 0;
+
+    if (!list.length || !period) return;
+
+    const lines = [
+
+        "ĐẢNG ỦY XÃ HƯNG LONG",
+
+        "TỔNG HỢP BÁO CÁO CƠ QUAN, ĐƠN VỊ",
+
+        "THÁNG " + period.thang + "/" + period.nam,
+
+        "Nguồn: " + list.length + "/"
+            + units.length + " cơ quan đã duyệt.",
+
+        "Tài liệu tổng hợp nguồn - chưa biên tập.",
+
+        ""
+    ];
+
+    for (const field of fields) {
+
+        const section = element(
+            "section",
+            undefined,
+            "section"
+        );
+
+        section.append(
+            element("h3", field.tieu_de)
+        );
+
+        lines.push(field.tieu_de);
+
+        for (const item of list) {
+
+            const text =
+                item.report.noi_dung?.[field.id]
+                || "—";
+
+            const box = element(
+                "div",
+                undefined,
+                "source"
+            );
+
+            box.append(
+
+                element(
+                    "strong",
+                    item.unit.ten_chi_bo
+                ),
+
+                element("p", text)
+            );
+
+            section.append(box);
+
+            lines.push(
+
+                item.unit.ten_chi_bo + ": " + text,
+
+                ""
+            );
+        }
+
+        $("summaryContent").append(section);
+    }
+
+    summaryText = lines.join("\n");
+}
+
+// CHUYEN GIAO DIEN
+
+$("summaryTab").onclick = () => {
+
+    renderSummary();
+
+    $("summary").hidden = false;
+
+    $("manage").hidden = true;
+};
+
+$("manageTab").onclick = () => {
+
+    $("manage").hidden = false;
+
+    $("summary").hidden = true;
+};
+
+$("refresh").onclick = () => {
+
+    if (period) load(period.id);
+};
+
+$("filter").onchange = renderAdmin;
+
+$("search").oninput = renderAdmin;
+
+// SAO CHEP BAO CAO
+
+$("copy").onclick = async () => {
+
+    if (!summaryText) return;
+
+    try {
+
+        await navigator.clipboard.writeText(
+            summaryText
+        );
+
+        message(
+            "summaryMessage",
+            "Đã sao chép nội dung.",
+            true
+        );
+
+    } catch {
+
+        message(
+            "summaryMessage",
+            "Không sao chép được. Hãy tải file TXT."
+        );
+    }
+};
+
+// TAI BAO CAO TXT
+
+$("download").onclick = () => {
+
+    if (!summaryText || !period) return;
+
+    const url = URL.createObjectURL(
+
+        new Blob(
+            ["\uFEFF", summaryText],
+            { type: "text/plain;charset=utf-8" }
+        )
+    );
+
+    const a = element("a");
+
+    a.href = url;
+
+    a.download =
+        "Tong_hop_bao_cao_"
+        + period.thang + "_"
+        + period.nam + ".txt";
+
+    document.body.append(a);
+
+    a.click();
+
+    a.remove();
+
+    setTimeout(
+        () => URL.revokeObjectURL(url),
+        1000
+    );
+};
 
 // DANG XUAT
 
-el("logoutButton").addEventListener(
-    "click",
-    async () => {
+$("logoutButton").onclick = async () => {
 
-        if (busy) return;
+    if (busy) return;
 
-        if (dirty && !confirm(
-            "Báo cáo chưa lưu. Bạn vẫn muốn đăng xuất?"
-        )) return;
+    if (dirty && !confirm(
+        "Báo cáo chưa lưu. Đăng xuất?"
+    )) return;
 
-        const { error } = await db.auth.signOut();
+    const { error } = await db.auth.signOut();
 
-        if (error) {
-            alert("Không thể đăng xuất.");
-            return;
+    if (error) {
+
+        alert("Không thể đăng xuất.");
+
+        return;
+    }
+
+    reset();
+};
+
+window.addEventListener(
+    "beforeunload",
+    event => {
+
+        if (dirty || busy) {
+
+            event.preventDefault();
+
+            event.returnValue = "";
         }
-
-        profile = null;
-        activePeriod = null;
-        periods = [];
-        dirty = false;
-
-        el("reportContent").replaceChildren();
-
-        el("reportMessage").textContent = "";
-
-        el("appScreen").hidden = true;
-        el("loginScreen").hidden = false;
-        el("loginMessage").textContent = "";
     }
 );
-
-window.addEventListener("beforeunload", event => {
-
-    if (dirty || busy) {
-
-        event.preventDefault();
-        event.returnValue = "";
-    }
-});
 
 </script>
 
