@@ -16,136 +16,260 @@ body {
     font-family: Arial, sans-serif;
     background: #f3f4f6;
     color: #222;
+    line-height: 1.6;
 }
 
-.header {
+header {
     background: #a61924;
     color: white;
-    padding: 24px 15px;
+    padding: 22px 15px;
     text-align: center;
 }
 
-.header h2 {
-    margin: 8px 0;
+header h1 {
+    margin: 5px 0;
+    font-size: 26px;
 }
 
-.header p {
-    margin: 5px 0;
-}
+header p { margin: 4px 0; }
 
 .card {
-    max-width: 420px;
-    margin: 40px auto;
-    padding: 28px;
     background: white;
     border-radius: 12px;
-    box-shadow: 0 4px 20px #00000012;
+    padding: 24px;
+    margin: 20px auto;
+    box-shadow: 0 3px 15px #0000000d;
+}
+
+.login {
+    max-width: 420px;
+    margin: 40px auto;
+}
+
+.container {
+    max-width: 960px;
+    margin: auto;
+    padding: 15px;
 }
 
 label {
     display: block;
-    margin-bottom: 6px;
     font-weight: bold;
+    margin-bottom: 6px;
 }
 
-input {
+input, select, textarea {
     width: 100%;
-    padding: 14px;
+    padding: 13px;
     margin-bottom: 18px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
     font-size: 16px;
+    font-family: inherit;
+    background: white;
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
 }
 
 button {
-    width: 100%;
-    padding: 14px;
-    border: 0;
-    border-radius: 6px;
-    background: #a61924;
-    color: white;
+    padding: 13px 22px;
     font-size: 16px;
+    border: 0;
+    border-radius: 7px;
     cursor: pointer;
+    color: white;
+    background: #a61924;
 }
 
 button:disabled {
-    opacity: 0.6;
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
-#thongBao {
-    color: #b42318;
-    margin-top: 16px;
+.full { width: 100%; }
+
+.green { background: #198754; }
+
+.gray { background: #64748b; }
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
 }
 
-.footer {
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.status {
+    padding: 10px 14px;
+    background: #fff3cd;
+    border-radius: 7px;
+    margin-bottom: 20px;
+}
+
+.message {
+    padding: 10px 0;
+    color: #a61924;
+    white-space: pre-wrap;
+}
+
+.section {
+    margin-bottom: 22px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+}
+
+footer {
     text-align: center;
-    color: #666;
     font-size: 13px;
+    color: #666;
+    padding: 20px;
 }
 
-[hidden] {
-    display: none !important;
-}
+[hidden] { display: none !important; }
 
-@media (max-width: 480px) {
-    .card {
-        margin: 24px 16px;
-    }
+@media(max-width:600px) {
+    .login { margin: 20px 15px; }
+
+    .card { padding: 18px; }
+
+    .actions button { flex: 1; }
+
+    header h1 { font-size: 22px; }
 }
 </style>
 </head>
 
 <body>
 
-<header class="header">
+<header>
     <p>ĐẢNG ỦY XÃ HƯNG LONG</p>
-    <h2>HƯNG LONG REPORT</h2>
+    <h1>HƯNG LONG REPORT</h1>
     <p>Hệ thống báo cáo chi bộ</p>
 </header>
 
-<section class="card" id="dangNhap">
+<section class="card login" id="loginScreen">
     <h2>Đăng nhập</h2>
 
-    <form id="formLogin">
+    <form id="loginForm">
+
         <label for="email">Tài khoản</label>
 
-        <input id="email"
-               type="email"
-               placeholder="Nhập email"
+        <input type="email"
+               id="email"
                autocomplete="username"
-               required>
+               required
+               placeholder="Nhập tài khoản">
 
         <label for="password">Mật khẩu</label>
 
-        <input id="password"
-               type="password"
-               placeholder="Nhập mật khẩu"
+        <input type="password"
+               id="password"
                autocomplete="current-password"
-               required>
+               required
+               placeholder="Nhập mật khẩu">
 
-        <button id="btnLogin" type="submit">
+        <button class="full"
+                id="loginButton"
+                type="submit">
             ĐĂNG NHẬP
         </button>
+
     </form>
 
-    <div id="thongBao" role="status"></div>
+    <div class="message"
+         id="loginMessage"
+         role="status"></div>
 </section>
 
-<section class="card" id="trangChu" hidden>
-    <h2>Đăng nhập thành công</h2>
+<main class="container" id="appScreen" hidden>
 
-    <p id="tenNguoiDung"></p>
-    <p id="vaiTro"></p>
+    <div class="card toolbar">
 
-    <button id="btnLogout">
-        Đăng xuất
-    </button>
-</section>
+        <div>
+            <strong id="userName"></strong>
+            <div id="userRole"></div>
+        </div>
 
-<p class="footer">
+        <button class="gray" id="logoutButton">
+            Đăng xuất
+        </button>
+
+    </div>
+
+    <section class="card" id="reportScreen" hidden>
+
+        <h2>LẬP BÁO CÁO THÁNG</h2>
+
+        <label for="reportPeriod">
+            Chọn kỳ báo cáo
+        </label>
+
+        <select id="reportPeriod"></select>
+
+        <div class="status" id="reportStatus">
+            Đang tải...
+        </div>
+
+        <fieldset id="reportFields">
+
+            <div id="reportContent"></div>
+
+            <div class="actions">
+
+                <button type="button"
+                        class="gray"
+                        id="saveButton">
+                    Lưu bản nháp
+                </button>
+
+                <button type="button"
+                        class="green"
+                        id="sendButton">
+                    Gửi báo cáo
+                </button>
+
+            </div>
+
+        </fieldset>
+
+        <div class="message"
+             id="reportMessage"
+             role="status"></div>
+
+    </section>
+
+    <section class="card" id="adminScreen" hidden>
+        <h2>Trang quản lý</h2>
+        <p id="adminWelcome"></p>
+        <p>
+            Dashboard tổng hợp đang được
+            xây dựng ở bước tiếp theo.
+        </p>
+    </section>
+
+</main>
+
+<footer>
     Văn phòng Đảng ủy xã Hưng Long
     — Bản thử nghiệm 2027
-</p>
+</footer>
 
 <script>
 
@@ -167,15 +291,35 @@ const db = window.supabase.createClient(
 
 const el = id => document.getElementById(id);
 
-el("formLogin").addEventListener(
+let profile = null;
+let periods = [];
+let activePeriod = null;
+let dirty = false;
+let busy = false;
+
+const roleNames = {
+    chi_bo: "Chi bộ",
+    van_phong: "Văn phòng Đảng ủy",
+    lanh_dao: "Lãnh đạo Đảng ủy"
+};
+
+const statusNames = {
+    ban_nhap: "Bản nháp",
+    da_gui: "Đã gửi - Chờ duyệt",
+    can_bo_sung: "Yêu cầu bổ sung",
+    da_duyet: "Đã duyệt"
+};
+
+// DANG NHAP
+
+el("loginForm").addEventListener(
     "submit",
     async event => {
 
         event.preventDefault();
 
-        el("btnLogin").disabled = true;
-
-        el("thongBao").textContent =
+        el("loginButton").disabled = true;
+        el("loginMessage").textContent =
             "Đang đăng nhập...";
 
         try {
@@ -203,62 +347,363 @@ el("formLogin").addEventListener(
                 );
             }
 
-            const profile = result.data;
+            profile = result.data;
 
-            const roles = {
-                chi_bo: "Chi bộ",
-                van_phong: "Văn phòng Đảng ủy",
-                lanh_dao: "Lãnh đạo Đảng ủy"
-            };
-
-            el("tenNguoiDung").textContent =
+            el("userName").textContent =
                 profile.ho_ten;
 
-            el("vaiTro").textContent =
-                "Vai trò: " + roles[profile.vai_tro];
+            el("userRole").textContent =
+                roleNames[profile.vai_tro];
 
             el("password").value = "";
 
-            el("dangNhap").hidden = true;
+            el("loginScreen").hidden = true;
+            el("appScreen").hidden = false;
 
-            el("trangChu").hidden = false;
+            if (profile.vai_tro === "chi_bo") {
+
+                el("reportScreen").hidden = false;
+                el("adminScreen").hidden = true;
+
+                await loadPeriods();
+
+            } else {
+
+                el("reportScreen").hidden = true;
+                el("adminScreen").hidden = false;
+
+                el("adminWelcome").textContent =
+                    "Xin chào " + profile.ho_ten;
+            }
 
         } catch (error) {
 
-            el("thongBao").textContent =
-                "Không thể đăng nhập: "
-                + error.message;
+            await db.auth.signOut().catch(() => {});
+
+            profile = null;
+            el("appScreen").hidden = true;
+            el("loginScreen").hidden = false;
+            el("loginMessage").textContent =
+                "Lỗi: " + error.message;
 
         } finally {
 
-            el("btnLogin").disabled = false;
+            el("loginButton").disabled = false;
         }
     }
 );
 
-el("btnLogout").addEventListener(
-    "click",
-    async () => {
+// TAI DANH SACH KY BAO CAO
 
-        const { error } =
-            await db.auth.signOut();
+async function loadPeriods() {
 
-        if (error) {
+    const { data, error } = await db
+        .from("ky_bao_cao")
+        .select("*")
+        .order("nam", { ascending: false })
+        .order("thang", { ascending: false });
 
-            alert(
-                "Không thể đăng xuất. Vui lòng thử lại."
+    if (error) throw error;
+
+    periods = data;
+
+    const select = el("reportPeriod");
+
+    select.replaceChildren();
+
+    for (const period of periods) {
+
+        const option =
+            document.createElement("option");
+
+        option.value = period.id;
+
+        option.textContent =
+            "Tháng " + period.thang
+            + "/" + period.nam;
+
+        select.appendChild(option);
+    }
+
+    if (!periods.length) {
+
+        el("reportStatus").textContent =
+            "Chưa có kỳ báo cáo";
+
+        el("reportFields").disabled = true;
+
+        return;
+    }
+
+    await loadReport(periods[0].id);
+}
+
+// TAI BIEU MAU VA BAO CAO
+
+async function loadReport(periodId) {
+
+    if (busy) return;
+
+    busy = true;
+
+    el("reportPeriod").disabled = true;
+    el("reportFields").disabled = true;
+
+    el("reportMessage").textContent = "";
+    el("reportContent").replaceChildren();
+
+    try {
+
+        activePeriod = periods.find(
+            item => String(item.id) === String(periodId)
+        );
+
+        if (!activePeriod) {
+            throw new Error("Không tìm thấy kỳ báo cáo");
+        }
+
+        const template = await db
+            .from("bieu_mau")
+            .select("cau_truc")
+            .eq("id", activePeriod.bieu_mau_id)
+            .single();
+
+        if (template.error) throw template.error;
+
+        const existing = await db
+            .from("bao_cao")
+            .select("*")
+            .eq("ky_bao_cao_id", activePeriod.id)
+            .eq("chi_bo_id", profile.chi_bo_id)
+            .maybeSingle();
+
+        if (existing.error) throw existing.error;
+
+        const report = existing.data;
+
+        const content = report
+            ? report.noi_dung : {};
+
+        const status = report
+            ? report.trang_thai : "ban_nhap";
+
+        const locked =
+            activePeriod.trang_thai !== "mo"
+            || status === "da_gui"
+            || status === "da_duyet";
+
+        el("reportStatus").textContent =
+            "Trạng thái: "
+            + (report ? statusNames[status] : "Chưa lập")
+            + (activePeriod.trang_thai !== "mo"
+                ? " — Kỳ đã đóng" : "");
+
+        if (report && report.y_kien_van_phong) {
+
+            el("reportMessage").textContent =
+                "Ý kiến Văn phòng: "
+                + report.y_kien_van_phong;
+        }
+
+        const container = el("reportContent");
+
+        container.replaceChildren();
+
+        for (const field of template.data.cau_truc) {
+
+            const section =
+                document.createElement("div");
+
+            section.className = "section";
+
+            const label =
+                document.createElement("label");
+
+            label.htmlFor = "field_" + field.id;
+            label.textContent = field.tieu_de;
+
+            const textarea =
+                document.createElement("textarea");
+
+            textarea.id = "field_" + field.id;
+            textarea.dataset.fieldId = field.id;
+
+            textarea.placeholder =
+                "Nhập nội dung báo cáo...";
+
+            textarea.value =
+                content[field.id] || "";
+
+            textarea.addEventListener(
+                "input",
+                () => { dirty = true; }
             );
 
+            section.append(label, textarea);
+
+            container.appendChild(section);
+        }
+
+        el("reportFields").disabled = locked;
+
+        dirty = false;
+
+    } catch (error) {
+
+        el("reportMessage").textContent =
+            "Không thể tải báo cáo: "
+            + error.message;
+
+    } finally {
+
+        busy = false;
+
+        el("reportPeriod").disabled = false;
+    }
+}
+
+el("reportPeriod").addEventListener(
+    "change",
+    async event => {
+
+        if (dirty && !confirm(
+            "Nội dung chưa lưu. Bạn muốn đổi kỳ báo cáo?"
+        )) {
+
+            event.target.value = activePeriod.id;
             return;
         }
 
-        el("trangChu").hidden = true;
-
-        el("dangNhap").hidden = false;
-
-        el("thongBao").textContent = "";
+        await loadReport(event.target.value);
     }
 );
+
+// LUU VA GUI BAO CAO
+
+async function saveReport(submit) {
+
+    if (busy || !activePeriod) return;
+
+    if (submit && !confirm(
+        "Sau khi gửi, bạn không thể tự sửa báo cáo. Tiếp tục?"
+    )) return;
+
+    const content = {};
+
+    document.querySelectorAll(
+        "#reportContent textarea"
+    ).forEach(field => {
+
+        content[field.dataset.fieldId] =
+            field.value;
+    });
+
+    busy = true;
+
+    el("reportFields").disabled = true;
+    el("reportPeriod").disabled = true;
+
+    el("reportMessage").textContent =
+        "Đang xử lý...";
+
+    let saved = false;
+
+    try {
+
+        const { error } = await db.rpc(
+            "luu_bao_cao",
+            {
+                p_ky_id: activePeriod.id,
+                p_noi_dung: content,
+                p_gui: submit
+            }
+        );
+
+        if (error) throw error;
+
+        dirty = false;
+        saved = true;
+
+    } catch (error) {
+
+        el("reportMessage").textContent =
+            "Lỗi: " + error.message;
+
+        el("reportFields").disabled = false;
+
+    } finally {
+
+        busy = false;
+        el("reportPeriod").disabled = false;
+    }
+
+    if (saved) {
+
+        await loadReport(activePeriod.id);
+
+        const message = el("reportMessage");
+
+        message.textContent =
+            (submit
+                ? "Đã gửi báo cáo thành công!"
+                : "Đã lưu bản nháp thành công!")
+            + (message.textContent
+                ? "\n" + message.textContent : "");
+    }
+}
+
+el("saveButton").addEventListener(
+    "click",
+    () => saveReport(false)
+);
+
+el("sendButton").addEventListener(
+    "click",
+    () => saveReport(true)
+);
+
+// DANG XUAT
+
+el("logoutButton").addEventListener(
+    "click",
+    async () => {
+
+        if (busy) return;
+
+        if (dirty && !confirm(
+            "Báo cáo chưa lưu. Bạn vẫn muốn đăng xuất?"
+        )) return;
+
+        const { error } = await db.auth.signOut();
+
+        if (error) {
+            alert("Không thể đăng xuất.");
+            return;
+        }
+
+        profile = null;
+        activePeriod = null;
+        periods = [];
+        dirty = false;
+
+        el("reportContent").replaceChildren();
+
+        el("reportMessage").textContent = "";
+
+        el("appScreen").hidden = true;
+        el("loginScreen").hidden = false;
+        el("loginMessage").textContent = "";
+    }
+);
+
+window.addEventListener("beforeunload", event => {
+
+    if (dirty || busy) {
+
+        event.preventDefault();
+        event.returnValue = "";
+    }
+});
 
 </script>
 
