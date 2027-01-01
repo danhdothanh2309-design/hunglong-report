@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hưng Long Report</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f4f6;
+    color: #222;
+}
+
+.header {
+    background: #a61924;
+    color: white;
+    padding: 24px 15px;
+    text-align: center;
+}
+
+.header h2 {
+    margin: 8px 0;
+}
+
+.header p {
+    margin: 5px 0;
+}
+
+.card {
+    max-width: 420px;
+    margin: 40px auto;
+    padding: 28px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px #00000012;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 18px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: 0;
+    border-radius: 6px;
+    background: #a61924;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.6;
+}
+
+#thongBao {
+    color: #b42318;
+    margin-top: 16px;
+}
+
+.footer {
+    text-align: center;
+    color: #666;
+    font-size: 13px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 480px) {
+    .card {
+        margin: 24px 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <p>ĐẢNG ỦY XÃ HƯNG LONG</p>
+    <h2>HƯNG LONG REPORT</h2>
+    <p>Hệ thống báo cáo chi bộ</p>
+</header>
+
+<section class="card" id="dangNhap">
+    <h2>Đăng nhập</h2>
+
+    <form id="formLogin">
+        <label for="email">Tài khoản</label>
+
+        <input id="email"
+               type="email"
+               placeholder="Nhập email"
+               autocomplete="username"
+               required>
+
+        <label for="password">Mật khẩu</label>
+
+        <input id="password"
+               type="password"
+               placeholder="Nhập mật khẩu"
+               autocomplete="current-password"
+               required>
+
+        <button id="btnLogin" type="submit">
+            ĐĂNG NHẬP
+        </button>
+    </form>
+
+    <div id="thongBao" role="status"></div>
+</section>
+
+<section class="card" id="trangChu" hidden>
+    <h2>Đăng nhập thành công</h2>
+
+    <p id="tenNguoiDung"></p>
+    <p id="vaiTro"></p>
+
+    <button id="btnLogout">
+        Đăng xuất
+    </button>
+</section>
+
+<p class="footer">
+    Văn phòng Đảng ủy xã Hưng Long
+    — Bản thử nghiệm 2027
+</p>
+
+<script>
+
+const SUPABASE_URL =
+    "https://ymqjvwjiteoujrvesxxo.supabase.co";
+
+const SUPABASE_KEY =
+    "sb_publishable_zLx-fgMxg2OsRGEdGk4CmA_CFbG-QMQ";
+
+const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY,
+    {
+        auth: {
+            persistSession: false
+        }
+    }
+);
+
+const el = id => document.getElementById(id);
+
+el("formLogin").addEventListener(
+    "submit",
+    async event => {
+
+        event.preventDefault();
+
+        el("btnLogin").disabled = true;
+
+        el("thongBao").textContent =
+            "Đang đăng nhập...";
+
+        try {
+
+            const { data, error } =
+                await db.auth.signInWithPassword({
+                    email: el("email").value.trim(),
+                    password: el("password").value
+                });
+
+            if (error) throw error;
+
+            const result = await db
+                .from("tai_khoan")
+                .select("ho_ten, vai_tro, chi_bo_id")
+                .eq("id", data.user.id)
+                .maybeSingle();
+
+            if (result.error || !result.data) {
+
+                await db.auth.signOut();
+
+                throw new Error(
+                    "Tài khoản chưa được phân quyền"
+                );
+            }
+
+            const profile = result.data;
+
+            const roles = {
+                chi_bo: "Chi bộ",
+                van_phong: "Văn phòng Đảng ủy",
+                lanh_dao: "Lãnh đạo Đảng ủy"
+            };
+
+            el("tenNguoiDung").textContent =
+                profile.ho_ten;
+
+            el("vaiTro").textContent =
+                "Vai trò: " + roles[profile.vai_tro];
+
+            el("password").value = "";
+
+            el("dangNhap").hidden = true;
+
+            el("trangChu").hidden = false;
+
+        } catch (error) {
+
+            el("thongBao").textContent =
+                "Không thể đăng nhập: "
+                + error.message;
+
+        } finally {
+
+            el("btnLogin").disabled = false;
+        }
+    }
+);
+
+el("btnLogout").addEventListener(
+    "click",
+    async () => {
+
+        const { error } =
+            await db.auth.signOut();
+
+        if (error) {
+
+            alert(
+                "Không thể đăng xuất. Vui lòng thử lại."
+            );
+
+            return;
+        }
+
+        el("trangChu").hidden = true;
+
+        el("dangNhap").hidden = false;
+
+        el("thongBao").textContent = "";
+    }
+);
+
+</script>
+
+</body>
+</html>
